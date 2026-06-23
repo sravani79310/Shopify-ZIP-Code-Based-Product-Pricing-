@@ -1,0 +1,7 @@
+api_version = "2024-04"
+
+[[extensions]]
+name = "ZIP Code Pricing"
+handle = "zipcode-pricing"
+uid = "074acad7-6dd6-b94a-6664-2232fb44c712b7bbc8c0"
+type = "theme"

@@ -1,0 +1,23 @@
+{
+  "name": "zipcode-pricing-backend",
+  "version": "1.0.0",
+  "description": "Backend API for Shopify ZIP Code based product pricing app",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "keywords": [
+    "shopify",
+    "pricing",
+    "express"
+  ],
+  "author": "Senior Shopify Developer",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "uuid": "^14.0.1"
+  }
+}

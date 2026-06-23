@@ -1,0 +1,117 @@
+{{ 'zipcode-pricing.css' | asset_url | stylesheet_tag }}
+
+<div class="zip-pricing-card" 
+     id="ZipPricing-{{ block.id }}"
+     style="--accent-color: {{ block.settings.accent_color }}; --bg-color: {{ block.settings.background_color }}; --text-color: {{ block.settings.text_color }};"
+     data-block-id="{{ block.id }}"
+     data-product-id="{{ product.id }}"
+     data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+     data-api-url="{{ block.settings.api_url | escape }}">
+  
+  <div class="zip-pricing-header">
+    <svg class="zip-pricing-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+    <h3 class="zip-pricing-title">{{ block.settings.card_title }}</h3>
+  </div>
+
+  <div class="zip-pricing-body">
+    <!-- Baseline Store Price Display -->
+    <div class="zip-pricing-baseline">
+      <span class="baseline-label">Store Base Price:</span>
+      <span class="baseline-value">{{ product.price | money }}</span>
+    </div>
+
+    <!-- ZIP Code Form -->
+    <div class="zip-pricing-input-container">
+      <input type="text" 
+             id="ZipCodeInput-{{ block.id }}" 
+             class="zip-pricing-input" 
+             placeholder="{{ block.settings.placeholder_text }}" 
+             maxlength="5"
+             pattern="\d{5}"
+             inputmode="numeric"
+             aria-label="ZIP Code Input" />
+      <button type="button" id="CheckPriceBtn-{{ block.id }}" class="zip-pricing-button">
+        <span class="btn-text">{{ block.settings.button_label }}</span>
+        <span class="btn-spinner hidden"></span>
+      </button>
+    </div>
+
+    <!-- Last Checked ZIP Badge -->
+    <div id="ZipPricingLastChecked-{{ block.id }}" class="zip-pricing-last-checked hidden">
+      <span class="last-checked-label">Last Checked:</span>
+      <span class="last-checked-zip-badge"></span>
+    </div>
+
+    <!-- Dynamic Location Price Result -->
+    <div id="ZipPricingResult-{{ block.id }}" class="zip-pricing-result hidden">
+      <span class="result-label">Location Price:</span>
+      <span class="result-price"></span>
+    </div>
+
+    <!-- Error Messaging -->
+    <div id="ZipPricingError-{{ block.id }}" class="zip-pricing-error hidden">
+      <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span class="error-msg"></span>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'zipcode-pricing.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "ZIP Code Pricing",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "api_url",
+      "label": "API Endpoint URL",
+      "default": "http://localhost:5000/api/pricing"
+    },
+    {
+      "type": "text",
+      "id": "card_title",
+      "label": "Widget Title",
+      "default": "Check Price by Location"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_text",
+      "label": "Input Placeholder",
+      "default": "Enter ZIP Code"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Check Price"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#2563eb"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#f8fafc"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#0f172a"
+    }
+  ]
+}
+{% endschema %}

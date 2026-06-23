@@ -1,0 +1,271 @@
+/* ZIP Code Pricing App - Modern Stylesheet */
+
+/* Card Container */
+.zip-pricing-card {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color, #f8fafc);
+  color: var(--text-color, #0f172a);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.zip-pricing-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+}
+
+/* Header Section */
+.zip-pricing-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.zip-pricing-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--accent-color, #2563eb);
+  stroke-width: 2;
+  transition: transform 0.3s ease;
+}
+
+.zip-pricing-card:hover .zip-pricing-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.zip-pricing-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: inherit;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+/* Baseline Pricing Row */
+.zip-pricing-baseline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(15, 23, 42, 0.08);
+}
+
+.baseline-label {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.baseline-value {
+  font-weight: 600;
+  color: #475569;
+}
+
+/* Body / Input Section */
+.zip-pricing-input-container {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.zip-pricing-input {
+  flex: 1;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 10px 14px;
+  border: 1.5px solid rgba(15, 23, 42, 0.15);
+  border-radius: 8px;
+  outline: none;
+  background-color: #ffffff;
+  color: #0f172a;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  min-width: 0; /* Prevents flex-basis overflow */
+}
+
+.zip-pricing-input:focus {
+  border-color: var(--accent-color, #2563eb);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.zip-pricing-input:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.zip-pricing-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: var(--accent-color, #2563eb);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.zip-pricing-button:hover {
+  filter: brightness(0.92);
+}
+
+.zip-pricing-button:active {
+  transform: scale(0.97);
+}
+
+.zip-pricing-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Spinner for Loading State */
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #ffffff;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+  box-sizing: border-box;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Last Checked Zip Badge */
+.zip-pricing-last-checked {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 8px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.last-checked-label {
+  font-weight: 400;
+}
+
+.last-checked-zip-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background-color: #e2e8f0;
+  color: #475569;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+/* Result Container */
+.zip-pricing-result {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background-color: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  border-left: 4px solid var(--accent-color, #2563eb);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: fadeInSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.result-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-color, #0f172a);
+}
+
+.result-price {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent-color, #2563eb);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+/* Error Container */
+.zip-pricing-error {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background-color: #fff5f5;
+  border: 1px solid #fee2e2;
+  border-left: 4px solid #ef4444;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #991b1b;
+  font-size: 0.9rem;
+  animation: fadeInSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.error-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #ef4444;
+}
+
+.error-msg {
+  line-height: 1.4;
+}
+
+/* Utility classes */
+.hidden {
+  display: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* Responsive queries */
+@media screen and (max-width: 480px) {
+  .zip-pricing-input-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .zip-pricing-button {
+    width: 100%;
+  }
+  .zip-pricing-baseline {
+    font-size: 0.85rem;
+  }
+}
